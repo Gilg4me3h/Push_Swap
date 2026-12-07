@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:22:58 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/06 18:41:13 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:46:48 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void rev_rotate(t_node *n)
 
 void rra(t_node *a)
 {
-    if(!a || a->size == 0)
+    if(!a || a->size < 0)
         return ;
     rev_rotate(a);
     pstr("rra\n");

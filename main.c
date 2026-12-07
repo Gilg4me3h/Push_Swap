@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 18:13:54 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/07 23:14:16 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ int get_stack(int ac, char **av, t_node *a, t_node *b)
     b->size = 0;
     return 0;
 }
-
 #include "push_swap.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -66,26 +65,31 @@ int main(int ac, char **av)
 
     if (ac < 2)
         return (0);
-    if (get_stack(ac, av, &a, &b) != 0)
+    if (get_stack(ac, av, &a, &b))
     {
         write(2, "Error\n", 6);
         return (1);
     }
 
-    printf("Stack A (size %d): ", a.size);
+    printf("Initial A: ");
     i = 0;
     while (i < a.size)
-    {
-        printf("%d ", a.arr[i]);
-        i++;
-    }
-    printf("\nStack B (size %d): ", b.size);
+        printf("%d ", a.arr[i++]);
+    printf("\nInitial B: empty\n");
+
+    printf("\nOperations:\n");
+    fflush(stdout);
+    selection_sort(&a, &b);
+
+    printf("\nFinal A: ");
+    i = 0;
+    while (i < a.size)
+        printf("%d ", a.arr[i++]);
+
+    printf("\nFinal B: ");
     i = 0;
     while (i < b.size)
-    {
-        printf("%d ", b.arr[i]);
-        i++;
-    }
+        printf("%d ", b.arr[i++]);
     printf("\n");
 
     free(a.arr);

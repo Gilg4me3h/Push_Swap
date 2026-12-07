@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:20:35 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/06 18:41:17 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/07 23:20:34 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void pa(t_node *a, t_node *b)
 {
     if(!a || !b || b->arr == NULL 
-        || a->size == 0 || b->size == 0)
+        || b->size == 0)
         return ;
     int i;
     i = a->size;
@@ -39,7 +39,7 @@ void pa(t_node *a, t_node *b)
 void pb(t_node *a, t_node *b)
 {
     if(!b || !a || b->arr == NULL
-        || a->size == 0 || b->size == 0)
+        || a->size == 0 || a->arr == NULL)
         return ;
     int i;
     i = b->size;
