@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/06 16:38:22 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:17:28 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 
 typedef struct node
 {
-    int *arr;
     int size;
+    int *arr;
     struct node *next;
 }               t_node;
 
@@ -27,6 +27,7 @@ typedef struct node
 void pchar(char c);
 void pstr(char *s);
 int	pnum(int n);
+long	ft_atoi(const char *str);
 
 // ----swap
 void swap(t_node *s);
@@ -49,5 +50,14 @@ void rev_rotate(t_node *n);
 void rra(t_node *a);
 void rrb(t_node *b);
 void rrr(t_node *a, t_node *b);
+
+//--------------------------
+
+//------parsing
+int check(char *s);
+int is_valid_nb(char *s);
+int     is_dup(int *arr, int size);
+int parse_args(int ac, char **av, int *arr);
+void free_stack(t_node *a, t_node *b);
 
 #endif

@@ -6,12 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:41:37 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/05 17:26:14 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:40:54 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 void swap(t_node *s)
 {
