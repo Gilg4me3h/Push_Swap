@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 21:28:48 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:42:27 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,37 @@ typedef struct node
     struct node *next;
 }               t_node;
 
+typedef struct s_strategy
+{
+    int simple;
+    int medium;
+    int complex;
+    int adaptive;
+}   t_strategy;
+
+typedef struct s_conf
+{
+    t_strategy strategy;
+    int bench;
+    int f_nb;
+}   t_conf;
+
 // ----utils (to print)
 void pchar(char c);
 void pstr(char *s);
 int	pnum(int n);
 long	ft_atoi(const char *str);
+size_t	ft_strlen(const char *s);
+char	*ft_strdup(const char *s1);
+int count_nb(int ac, char **av, t_conf *conf);
+int	ft_strcmp(const char *s1, const char *s2);
+
+// -----split
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+size_t	count_words(const char *s, char c);
+char	**ft_free(char **s, size_t c);
+char	**ft_fill(char const *s, char **str, char c);
+char	**ft_split(char const *s, char c);
 
 //----------------------------
 
@@ -59,8 +85,16 @@ void rrr(t_node *a, t_node *b);
 int check(char *s);
 int is_valid_nb(char *s);
 int     is_dup(int *arr, int size);
-int parse_args(int ac, char **av, int *arr);
+int parse_args(int ac, char **av, int *arr, t_conf *conf);
 void free_stack(t_node *a, t_node *b);
+int is_white_space_only(char *s);
+
+//-----flag parsing
+void init_conf(t_conf *conf);
+void reset(t_conf *conf);
+int check_flag(char **av, t_conf *conf, int i);
+void flag_opt(int ac, char **av, t_conf *conf);
+
 
 //----------------------------
 

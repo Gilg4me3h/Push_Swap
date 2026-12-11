@@ -6,15 +6,28 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:42:03 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 15:08:05 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:41:38 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int check(char *s)
+int is_white_space_only(char *s)
 {
-    if(s[0] != '-' && s[0] != '+' && (s[0] < '0' || s[0] > '9'))
+    int c;
+    int i;
+    
+    i = 0;
+    c = 0;
+    if(!s || s[0] == '\0')
+        return 1;
+    while(s[i])
+    {
+        if(s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
+            c++;
+        i++;
+    }
+    if(c == ft_strlen(s))
         return 1;
     return 0;
 }
@@ -22,27 +35,25 @@ int is_valid_nb(char *s)
 {
     int i;
     long n;
-
+    
+    if(!s || s[0] == '\0')
+        return 1;
     i = 0;
-    if(!s || s[0] == '\0'  || check(s) == 1)
-           return 1;
     while(s[i])
     {
-        if(s[i + 1] && ((s[i] == '-' || s[i] == '+') && 
-            (s[i + 1] == '-' || s[i + 1] == '+')))
-            return 1;    
-        if(s[i + 1] && (s[i] != '+' || s[i] != '-'))
-        {
-            if(s[i + 1] < '0' || s[i + 1] > '9' || (s[i + 1] < '0' || s[i + 1] > '9'))
-                return 1;
-        }
-        if(i == 0 && (s[i] == '-' || s[i] == '+') && (s[i + 1] < '0' || s[i + 1] > '9'))
+        if((s[i] == '-' || s[i] == '+') && (s[i + 1] < '0' || s[i + 1] > '9'))
             return 1;
-        n = ft_atoi(s);
-        if(n < -2147483648 || n > 2147483647)
+        if((s[i - 1] >= '0' && s[i - 1] <= '9') && (s[i] == '-' || s[i] == '+')
+            && ((s[i + 1] >= '0' && s[i + 1] <= '9')))
+            return 1;
+        if(!(s[i] == ' ' || s[i] == '-' || s[i] == '+' || (s[i] >= 9 && s[i] <= 13) 
+        || ((s[i] >= '0' && s[i] <= '9'))))
             return 1;
         i++;
     }
+    n = ft_atoi(s);
+    if(n > 2147483647 || n < -2147483648)
+        return 1;
     return 0;
 }
 int     is_dup(int *arr, int size)
@@ -66,20 +77,35 @@ int     is_dup(int *arr, int size)
     }
     return 0;
 }
-int parse_args(int ac, char **av, int *arr)
+
+int parse_args(int ac, char **av, int *arr, t_conf *conf)
 {
+    int i;
+    int j;
+    int k;
+
     if(ac < 2 || !av || !arr)
         return 1;
-    int i;
-    i = 1;
+    i = conf->f_nb;
+    k = 0;
+    char **numbers;
     while(i < ac)
     {
-        if(is_valid_nb(av[i]) == 1)
+        if(is_white_space_only(av[i]) == 1)
             return 1;
-        arr[i - 1] = ft_atoi(av[i]);
+        numbers = ft_split(av[i], ' ');
+        if(!numbers)
+            return 1;
+        j = 0;
+        while(numbers[j])
+        {
+            if(is_valid_nb(numbers[j]) == 1)
+                return 1;
+            arr[k++] = ft_atoi(numbers[j++]);
+        }
         i++;
     }
-    if(is_dup(arr, ac - 1) == 1)
+    if(is_dup(arr, k) == 1)
         return 1;
     return 0;
 }

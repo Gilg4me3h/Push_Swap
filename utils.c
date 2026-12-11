@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:41:01 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 13:42:26 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:28:48 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,25 +45,23 @@ void	pnum(int n)
 }
 long	ft_atoi(const char *str)
 {
-	int		i;
 	int		sign;
 	long	res;
 
-	i = 0;
 	sign = 1;
 	res = 0;
-	while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
-		i++;
-	if (str[i] == '-' || str[i] == '+')
+	while ((*str >= 9 && *str <= 13) || *str == ' ')
+		str++;
+	if (*str == '-' || *str == '+')
 	{
-		if (str[i] == '-')
+		if (*str == '-')
 			sign *= -1;
-		i++;
+		str++;
 	}
-	while (str[i] >= '0' && str[i] <= '9')
+	while (*str >= '0' && *str <= '9')
 	{
-		res = res * 10 + (str[i] - '0');
-		i++;
+		res = res * 10 + (*str - '0');
+		str++;
 	}
 	return (res * sign);
 }
