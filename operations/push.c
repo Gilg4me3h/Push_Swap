@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:20:35 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 23:20:34 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:05:11 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 //push first b to stack a
 void pa(t_node *a, t_node *b)

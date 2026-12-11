@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:51:11 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:41:19 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:06:06 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 size_t	ft_strlen(const char *s)
 {

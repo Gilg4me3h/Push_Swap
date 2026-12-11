@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:41:01 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 21:28:48 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:06:33 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "../push_swap.h"
 
 void pchar(char c)
 {

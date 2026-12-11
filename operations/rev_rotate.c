@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:22:58 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 22:46:48 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:05:16 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void rev_rotate(t_node *n)
 {

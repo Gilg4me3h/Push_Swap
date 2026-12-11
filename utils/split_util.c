@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:44:05 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:43:16 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:06:10 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
