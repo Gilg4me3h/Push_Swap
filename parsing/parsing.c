@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:42:03 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/12 00:13:49 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:28:21 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,10 +83,10 @@ int arg_check(char **av, int i)
         return 1;
     return 0;
 }
+
 int parse_args(int ac, char **av, int *arr, t_conf *conf)
 {
     int i;
-    int j;
     int k;
     char **numbers;
 
@@ -101,13 +101,8 @@ int parse_args(int ac, char **av, int *arr, t_conf *conf)
         numbers = ft_split(av[i++], ' ');
         if(!numbers || !numbers[0])
             return (free_splited(numbers), 1);
-        j = 0;
-        while(numbers[j])
-        {
-            if(is_valid_nb(numbers[j]) == 1)
-                return (free_splited(numbers), 1);
-            arr[k++] = ft_atoi(numbers[j++]);
-        }
+        if(fill_array(numbers, arr, &k) == 1)
+            return 1;
         free_splited(numbers);
     }
     return (is_dup(arr, k));

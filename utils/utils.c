@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:41:01 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 23:06:33 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:28:31 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,19 @@ long	ft_atoi(const char *str)
 		str++;
 	}
 	return (res * sign);
+}
+int fill_array(char **numbers, int *arr, int *k)
+{
+    int j;
+
+    j = 0;
+    while(numbers[j])
+    {
+        if(is_valid_nb(numbers[j]) == 1)
+            return (free_splited(numbers), 1);
+        arr[*k] = ft_atoi(numbers[j++]);
+        (*k)++;
+        j++;
+    }
+    return (0);
 }

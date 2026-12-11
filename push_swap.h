@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/12 00:11:06 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:28:15 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ int     is_dup(int *arr, int size);
 int parse_args(int ac, char **av, int *arr, t_conf *conf);
 void free_stack(t_node *a, t_node *b);
 int is_white_space_only(char *s);
+int fill_array(char **numbers, int *arr, int *k);
 
 //-----flag parsing
 void init_conf(t_conf *conf);
