@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:19:40 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 18:36:53 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:32:38 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 double disorder(t_node *a)
 {

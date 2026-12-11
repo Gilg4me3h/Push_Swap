@@ -6,15 +6,15 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:42:03 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:41:38 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:13:49 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int is_white_space_only(char *s)
 {
-    int c;
+    size_t c;
     int i;
     
     i = 0;
@@ -77,35 +77,38 @@ int     is_dup(int *arr, int size)
     }
     return 0;
 }
-
+int arg_check(char **av, int i)
+{
+    if(is_white_space_only(av[i]) == 1)
+        return 1;
+    return 0;
+}
 int parse_args(int ac, char **av, int *arr, t_conf *conf)
 {
     int i;
     int j;
     int k;
+    char **numbers;
 
-    if(ac < 2 || !av || !arr)
+    if(ac < 2 || !av || !arr || !conf)
         return 1;
     i = conf->f_nb;
     k = 0;
-    char **numbers;
     while(i < ac)
     {
-        if(is_white_space_only(av[i]) == 1)
+        if(arg_check(av, i) == 1)
             return 1;
-        numbers = ft_split(av[i], ' ');
-        if(!numbers)
-            return 1;
+        numbers = ft_split(av[i++], ' ');
+        if(!numbers || !numbers[0])
+            return (free_splited(numbers), 1);
         j = 0;
         while(numbers[j])
         {
             if(is_valid_nb(numbers[j]) == 1)
-                return 1;
+                return (free_splited(numbers), 1);
             arr[k++] = ft_atoi(numbers[j++]);
         }
-        i++;
+        free_splited(numbers);
     }
-    if(is_dup(arr, k) == 1)
-        return 1;
-    return 0;
+    return (is_dup(arr, k));
 }

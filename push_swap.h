@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:42:27 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:11:06 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ typedef struct s_conf
 // ----utils (to print)
 void pchar(char c);
 void pstr(char *s);
-int	pnum(int n);
+void	pnum(int n);
 long	ft_atoi(const char *str);
 size_t	ft_strlen(const char *s);
 char	*ft_strdup(const char *s1);
@@ -54,6 +54,7 @@ size_t	count_words(const char *s, char c);
 char	**ft_free(char **s, size_t c);
 char	**ft_fill(char const *s, char **str, char c);
 char	**ft_split(char const *s, char c);
+void free_splited(char **s);
 
 //----------------------------
 

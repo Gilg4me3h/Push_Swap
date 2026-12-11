@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:51:11 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 23:06:06 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:37:28 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
-    if(!s)
-        return (-1);
 	i = 0;
 	while (s[i])
 		i++;

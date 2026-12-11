@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 21:35:33 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 22:31:43 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:09:57 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void init_conf(t_conf *conf)
 {
@@ -70,4 +70,15 @@ void flag_opt(int ac, char **av, t_conf *conf)
         i++;
     }
     conf->f_nb = i;
+}
+void free_splited(char **s)
+{
+    int i;
+
+    if(!s)
+        return ;
+    i = 0;
+    while(s[i])
+        free(s[i++]);
+    free(s);
 }

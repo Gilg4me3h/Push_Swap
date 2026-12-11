@@ -6,11 +6,11 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:40:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/07 23:07:40 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:32:56 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int min_index(t_node *a)
 {
