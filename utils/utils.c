@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:41:01 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/12 00:28:31 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:07:46 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int fill_array(char **numbers, int *arr, int *k)
     {
         if(is_valid_nb(numbers[j]) == 1)
             return (free_splited(numbers), 1);
-        arr[*k] = ft_atoi(numbers[j++]);
+        arr[*k] = ft_atoi(numbers[j]);
         (*k)++;
         j++;
     }

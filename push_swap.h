@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/12 00:28:15 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:08:28 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ typedef struct node
 {
     int size;
     int *arr;
-    struct node *next;
 }               t_node;
 
 typedef struct s_strategy
