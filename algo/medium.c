@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/13 21:57:45 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:54:22 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	calculate_ranks(t_node *stack, int *ranks)
 			j++;
 		}
 		ranks[i] = count;
-		i++;
+        i++;
 	}
 }
 void push_chunk(t_node *a, t_node *b, int min, int max)
@@ -63,7 +63,7 @@ void push_chunk(t_node *a, t_node *b, int min, int max)
 
 	size = a->size;
 	while(size > 0)
-	{
+	{ 
 		if(a->arr[0] >= min && a->arr[0] <= max)
 			pb(a, b);
 		else
@@ -71,6 +71,25 @@ void push_chunk(t_node *a, t_node *b, int min, int max)
 		size--;
 	}
 }
+void push_back(t_node *a, t_node *b)
+{
+    int size;
+    int i;
+
+    i = 0;
+    size = b->size;
+    while(size > 0)
+    {
+        if(b->arr[0] == size - 1)
+        {
+            pa(a, b);
+            size--;
+        }
+        else
+            rb(b);
+    }
+}
+
 void chunk_sort(t_node *a, t_node *b)
 {
 	int i;
@@ -89,11 +108,21 @@ void chunk_sort(t_node *a, t_node *b)
 	chunk_c = chunck_count(a);
 	chunk_s = chunck_size(a);
 	calculate_ranks(a, ranks);
+    while(i < size)
+    {
+        a->arr[i] = ranks[i];
+        i++;
+    }
+    free(ranks);
+    i = 0;
 	while(i < chunk_c)
 	{
 		min = i * chunk_s;
 		max = min + chunk_s - 1;
+        if(max >= size)
+            max = size - 1;
 		push_chunk(a, b, min, max);
 		i++;
 	}
+    push_back(a, b);
 }
