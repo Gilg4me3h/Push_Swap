@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/12 14:26:50 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:07:28 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,32 +50,52 @@ int get_stack(int ac, char **av, t_node *a, t_node *b, t_conf *conf)
     b->size = 0;
     return 0;
 }
+void algo(t_node *a, t_node *b, t_conf *conf)
+{
+    if (conf->strategy.simple)
+        selection_sort(a, b);
+    else if (conf->strategy.medium)
+    {
+        chunk_sort(a, b);
+        push_back(a, b);
+    }
+}
 #include <stdio.h>
+#include <stdlib.h>
+
 int main(int ac, char **av)
 {
-    int     *arr;
     int     count;
     int     i;
     t_conf  conf;
+    t_node  a;
+    t_node  b;
 
     init_conf(&conf);
     flag_opt(ac, av, &conf);
     count = count_nb(ac, av, &conf);
     if (count <= 0)
         return (printf("Error\n"), 1);
-    arr = malloc(sizeof(int) * count);
-    if (!arr)
-        return (1);
-    if (parse_args(ac, av, arr, &conf))
-        printf("Error\n");
-    else
+    a.arr = malloc(sizeof(int) * count);
+    b.arr = malloc(sizeof(int) * count);
+    if (!a.arr || !b.arr)
+        return (free(a.arr), free(b.arr), 1);
+    a.size = count;
+    b.size = 0;
+    if (parse_args(ac, av, a.arr, &conf))
     {
-        printf("OK: ");
-        i = 0;
-        while (i < count)
-            printf("%d ", arr[i++]);
-        printf("\n");
+        printf("Error\n");
+        free(a.arr);
+        free(b.arr);
+        return (1);
     }
-    free(arr);
+    algo(&a, &b, &conf);
+    printf("A: ");
+    i = 0;
+    while (i < a.size)
+        printf("%d ", a.arr[i++]);
+    printf("\n");
+    free(a.arr);
+    free(b.arr);
     return (0);
 }

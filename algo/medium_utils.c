@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/15 10:25:06 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:07:57 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,9 +74,7 @@ void push_chunk(t_node *a, t_node *b, int min, int max)
 void push_back(t_node *a, t_node *b)
 {
     int size;
-    int i;
 
-    i = 0;
     size = b->size;
     while(size > 0)
     {
