@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/15 11:20:07 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:24:17 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,17 @@ void push_back(t_node *a, t_node *b);
 void chunk_fill(int chunk_c, int chunk_s, t_node *a, t_node *b);
 void chunk_sort(t_node *a, t_node *b);
 
+//complex
+int count_bit(int n);
+void pass(t_node *a, t_node *b, int bit);
+int biggest_bit_ever_existed(t_node *a);
+void radix(t_node *a, t_node *b);
+
+//adaptive
+void adaptive(t_node *a, t_node *b);
+
+//disorder
+double disorder(t_node *a);
 
 
 

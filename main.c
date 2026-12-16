@@ -6,11 +6,12 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/15 14:07:28 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:22:56 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
 void free_stack(t_node *a, t_node *b)
 {
     free(a->arr);
@@ -55,10 +56,11 @@ void algo(t_node *a, t_node *b, t_conf *conf)
     if (conf->strategy.simple)
         selection_sort(a, b);
     else if (conf->strategy.medium)
-    {
         chunk_sort(a, b);
-        push_back(a, b);
-    }
+    else if(conf->strategy.complex)
+        radix(a, b);
+    else
+        adaptive(a, b);
 }
 #include <stdio.h>
 #include <stdlib.h>
