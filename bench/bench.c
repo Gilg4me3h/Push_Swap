@@ -6,17 +6,17 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:55:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 13:24:12 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:08:14 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void print_strategy(t_node *a, t_conf *conf)
+void print_strategy(t_conf *conf, t_bench *bench)
 {
     double dis;
 
-    dis = disorder(a);
+    dis = bench->dis;
     bench_pstr("[bench] strategy: ");
     if(conf->strategy.simple)
         bench_pstr("Simple / O(n2)\n");
@@ -29,7 +29,7 @@ void print_strategy(t_node *a, t_conf *conf)
         bench_pstr("Adaptive / ");
         if(dis < 0.2)
             bench_pstr("O(n2)\n");
-        else if(dis >= 0.2 && dis <= 0.5)
+        else if(dis >= 0.2 && dis < 0.5)
             bench_pstr("O(n√n)\n");
         else if(dis > 0.5)
             bench_pstr("O(n log n)\n");
@@ -77,7 +77,8 @@ void print_op(t_bench *bench)
 }
 void ft_bench(t_node *a, t_conf *conf, t_bench *bench)
 {
-    print_strategy(a, conf);
+    print_disorder(a);
+    print_strategy(conf, bench);
     total_ops(bench);
     print_op(bench);
 }

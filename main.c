@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:09:12 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:44:19 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int get_stack(int ac, char **av, t_node *a, t_node *b, t_conf *conf)
 }
 void algo(t_node *a, t_node *b, t_conf *conf, t_bench *bench)
 {
-
     if (conf->strategy.simple)
         selection_sort(a, b, bench);
     else if (conf->strategy.medium)
@@ -85,8 +84,9 @@ int main(int ac, char **av)
     init_bench(&bench);
     if (get_stack(ac, av, &a, &b, &conf))
         return (pstr("Error\n"), 1);
-    if(conf.bench)
-        print_disorder(&a);
+    bench.dis = disorder(&a);
+    // if(conf.bench)
+    //     print_disorder(&a);
     algo(&a, &b, &conf, &bench);
     if(conf.bench)
         ft_bench(&a, &conf, &bench);
