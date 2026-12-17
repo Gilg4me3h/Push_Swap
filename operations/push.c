@@ -6,14 +6,14 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:20:35 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 12:33:30 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:00:22 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
 //push first b to stack a
-void pa(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
+void pa(t_node *a, t_node *b, t_bench *bench)
 {
     if(!a || !b || b->arr == NULL 
         || b->size == 0)
@@ -36,10 +36,9 @@ void pa(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
     b->size -= 1;
     bench->pa += 1;
     bench->total += 1;
-    if(!conf->bench)
-        pstr("pa\n");
+    pstr("pa\n");
 }
-void pb(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
+void pb(t_node *a, t_node *b, t_bench *bench)
 {
     if(!b || !a || b->arr == NULL
         || a->size == 0 || a->arr == NULL)
@@ -62,6 +61,5 @@ void pb(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
     a->size -= 1;
     bench->pb += 1;
     bench->total += 1;
-    if(!conf->bench)
-        pstr("pb\n");
+    pstr("pb\n");
 }

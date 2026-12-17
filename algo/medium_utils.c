@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 12:38:03 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:27:53 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,21 +57,21 @@ void	calculate_ranks(t_node *stack, int *ranks)
         i++;
 	}
 }
-void push_chunk(t_node *a, t_node *b, int min, int max, t_bench *bench, t_conf *conf)
+void push_chunk(t_node *a, t_node *b, t_chunk *chunk, t_bench *bench)
 {
 	int size;
 
 	size = a->size;
 	while(size > 0)
 	{ 
-		if(a->arr[0] >= min && a->arr[0] <= max)
-			pb(a, b, bench, conf);
+		if(a->arr[0] >= chunk->min && a->arr[0] <= chunk->max)
+			pb(a, b, bench);
 		else
-			ra(a, bench, conf);
+			ra(a, bench);
 		size--;
 	}
 }
-void push_back(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
+void push_back(t_node *a, t_node *b, t_bench *bench)
 {
     int size;
 
@@ -80,10 +80,10 @@ void push_back(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
     {
         if(b->arr[0] == size - 1)
         {
-            pa(a, b, bench, conf);
+            pa(a, b, bench);
             size--;
         }
         else
-            rb(b, bench, conf);
+            rb(b, bench);
     }
 }

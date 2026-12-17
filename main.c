@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 18:17:10 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:09:12 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,17 @@ void free_stack(t_node *a, t_node *b)
     a->arr = NULL;
     b->arr = NULL;
 }
-int initialise(t_node *a, t_node *b, int ac, char **av, t_conf *conf)
+int initialise(t_node *a, t_node *b, int len)
 {
     a->arr = NULL;
     b->arr = NULL;
     a->size = 0;
     b->size = 0;
-    
-    int len;
-    len = count_nb(ac, av, conf);
     if(len <= 0)
         return 1;
     a->arr = malloc((len) * sizeof(int));
     if(!a->arr)
-    return 1;
+        return 1;
     b->arr = malloc((len) * sizeof(int));
     if(!b->arr)
     {
@@ -49,7 +46,7 @@ int get_stack(int ac, char **av, t_node *a, t_node *b, t_conf *conf)
     if(ac < 2 || !av || !a || !b)
         return 1;
 
-    if(initialise(a, b, ac, av, conf) == 1)
+    if(initialise(a, b, count_nb(ac, av, conf)) == 1)
         return 1;
     if(parse_args(ac, av, a->arr, conf) == 1)
     {
@@ -62,13 +59,13 @@ void algo(t_node *a, t_node *b, t_conf *conf, t_bench *bench)
 {
 
     if (conf->strategy.simple)
-        selection_sort(a, b, bench, conf);
+        selection_sort(a, b, bench);
     else if (conf->strategy.medium)
-        chunk_sort(a, b, bench, conf);
+        chunk_sort(a, b, bench);
     else if(conf->strategy.complex)
-        radix(a, b, bench, conf);
+        radix(a, b, bench);
     else
-        adaptive(a, b, bench, conf);
+        adaptive(a, b, bench);
 }
 #include <stdio.h>
 
@@ -78,9 +75,11 @@ int main(int ac, char **av)
     t_bench bench;
     t_node  a;
     t_node  b;
+    int len;
 
-    if (ac < 2)
-        return (0);
+    len = count_nb(ac, av, &conf);
+    if (ac < 2 || len <= 0)
+        return (1);
     init_conf(&conf);
     flag_opt(ac, av, &conf);
     init_bench(&bench);

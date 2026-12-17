@@ -6,21 +6,21 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:16:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 12:56:55 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:08:02 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void adaptive(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
+void adaptive(t_node *a, t_node *b, t_bench *bench)
 {
     double dis;
 
     dis = disorder(a);
     if(dis < 0.2)
-        selection_sort(a, b, bench, conf);
+        selection_sort(a, b, bench);
     else if(dis >= 0.2 && dis <= 0.5)
-        chunk_sort(a, b, bench, conf);
+        chunk_sort(a, b, bench);
     else
-        radix(a, b, bench, conf);
+        radix(a, b, bench);
 }

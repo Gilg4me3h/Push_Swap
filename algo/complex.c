@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:01:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 12:37:21 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:01:45 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int count_bit(int n)
         c++;
     return c;
 }
-void pass(t_node *a, t_node *b, int bit, t_bench *bench, t_conf *conf)
+void pass(t_node *a, t_node *b, int bit, t_bench *bench)
 {
     int size;
     int i;
@@ -31,13 +31,13 @@ void pass(t_node *a, t_node *b, int bit, t_bench *bench, t_conf *conf)
     while(i < size)
     {
         if((a->arr[0] >> bit) & 1)
-            ra(a, bench, conf);
+            ra(a, bench);
         else
-            pb(a, b, bench, conf);
+            pb(a, b, bench);
         i++;
     }
     while(b->size)
-        pa(a, b, bench, conf);
+        pa(a, b, bench);
 }
 int biggest_bit_ever_existed(t_node *a)
 {
@@ -54,7 +54,7 @@ int biggest_bit_ever_existed(t_node *a)
     }
     return c;
 }
-void radix(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
+void radix(t_node *a, t_node *b, t_bench *bench)
 {
     int bit;
     int max_bit;
@@ -63,7 +63,7 @@ void radix(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
     max_bit = biggest_bit_ever_existed(a);
     while(bit < max_bit)
     {
-        pass(a, b, bit, bench, conf);
+        pass(a, b, bit, bench);
         bit++;
     }
 }
