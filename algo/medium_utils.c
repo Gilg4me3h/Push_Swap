@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/15 14:07:57 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 02:42:43 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	calculate_ranks(t_node *stack, int *ranks)
         i++;
 	}
 }
-void push_chunk(t_node *a, t_node *b, int min, int max)
+void push_chunk(t_node *a, t_node *b, int min, int max, t_bench *bench)
 {
 	int size;
 
@@ -65,13 +65,13 @@ void push_chunk(t_node *a, t_node *b, int min, int max)
 	while(size > 0)
 	{ 
 		if(a->arr[0] >= min && a->arr[0] <= max)
-			pb(a, b);
+			pb(a, b, bench);
 		else
-			ra(a);
+			ra(a, bench);
 		size--;
 	}
 }
-void push_back(t_node *a, t_node *b)
+void push_back(t_node *a, t_node *b, t_bench *bench)
 {
     int size;
 
@@ -80,10 +80,10 @@ void push_back(t_node *a, t_node *b)
     {
         if(b->arr[0] == size - 1)
         {
-            pa(a, b);
+            pa(a, b, bench);
             size--;
         }
         else
-            rb(b);
+            rb(b, bench);
     }
 }

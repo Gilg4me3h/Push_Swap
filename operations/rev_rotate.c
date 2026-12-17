@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:22:58 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 23:05:16 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 02:29:59 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,14 @@ void rev_rotate(t_node *n)
     n->arr[0] = tmp;
 }
 
-void rra(t_node *a)
+void rra(t_node *a, t_bench *bench)
 {
     if(!a || a->size < 0)
         return ;
     rev_rotate(a);
     pstr("rra\n");
+    bench->rra += 1;
+    bench->total += 1;
 }
 
 void rrb(t_node *b)
@@ -45,6 +47,8 @@ void rrb(t_node *b)
         return ;
     rev_rotate(b);
     pstr("rrb\n");
+    bench->rrb += 1;
+    bench->total += 1;
 }
 
 void rrr(t_node *a, t_node *b)
@@ -55,4 +59,6 @@ void rrr(t_node *a, t_node *b)
     rev_rotate(a);
     rev_rotate(b);
     pstr("rrr\n");
+    bench->rrr += 1;
+    bench->total += 1;
 }

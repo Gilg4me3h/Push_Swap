@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/16 23:24:17 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 02:53:36 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,22 @@ typedef struct s_conf
     int f_nb;
 }   t_conf;
 
+typedef struct s_bench
+{
+    int total;
+    int ra;
+    int rb;
+    int rr;
+    int pa;
+    int pb;
+    int rra;
+    int rrb;
+    int rrr;
+    int sa;
+    int sb;
+    int ss;
+}   t_bench;
+
 // ----utils (to print)
 void pchar(char c);
 void pstr(char *s);
@@ -59,25 +75,25 @@ void free_splited(char **s);
 
 // ----swap
 void swap(t_node *s);
-void sa(t_node *a);
-void sb(t_node *b);
-void ss(t_node *a, t_node *b);
+void sa(t_node *a, t_bench *bench);
+void sb(t_node *b, t_bench *bench);
+void ss(t_node *a, t_node *b, t_bench *bench);
 
 // -----push
-void pb(t_node *a, t_node *b);
-void pa(t_node *a, t_node *b);
+void pb(t_node *a, t_node *b, t_bench *bench);
+void pa(t_node *a, t_node *b, t_bench *bench);
 
 // -----rotate
 void rotate(t_node *n);
-void ra(t_node *a);
-void rb(t_node *b);
-void rr(t_node *a, t_node *b);
+void ra(t_node *a, t_bench *bench);
+void rb(t_node *b, t_bench *bench);
+void rr(t_node *a, t_node *b, t_bench *bench);
 
 // -----reverse rotate
 void rev_rotate(t_node *n);
-void rra(t_node *a);
-void rrb(t_node *b);
-void rrr(t_node *a, t_node *b);
+void rra(t_node *a, t_bench *bench);
+void rrb(t_node *b, t_bench *bench);
+void rrr(t_node *a, t_node *b, t_bench *bench);
 
 //--------------------------
 
@@ -115,15 +131,23 @@ void chunk_sort(t_node *a, t_node *b);
 
 //complex
 int count_bit(int n);
-void pass(t_node *a, t_node *b, int bit);
+void pass(t_node *a, t_node *b, int bit, t_bench *bench);
 int biggest_bit_ever_existed(t_node *a);
-void radix(t_node *a, t_node *b);
+void radix(t_node *a, t_node *b, t_bench *bench);
 
 //adaptive
 void adaptive(t_node *a, t_node *b);
 
 //disorder
 double disorder(t_node *a);
+
+//bench
+void bench_pchar(char c);
+void bench_pstr(char *s);
+void	bench_pnum(int n);
+void print_disorder(t_node *a);
+void print_strategy(t_node *a, t_conf *conf);
+void bench(t_node *a, t_conf *conf);
 
 
 
