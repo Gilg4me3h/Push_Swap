@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 13:26:55 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:17:10 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ void algo(t_node *a, t_node *b, t_conf *conf, t_bench *bench)
         adaptive(a, b, bench, conf);
 }
 #include <stdio.h>
-#include <stdlib.h>
 
 int main(int ac, char **av)
 {
@@ -87,8 +86,8 @@ int main(int ac, char **av)
     init_bench(&bench);
     if (get_stack(ac, av, &a, &b, &conf))
         return (pstr("Error\n"), 1);
-
-    print_disorder(&a);
+    if(conf.bench)
+        print_disorder(&a);
     algo(&a, &b, &conf, &bench);
     if(conf.bench)
         ft_bench(&a, &conf, &bench);
