@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 12:56:53 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 02:33:37 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:34:51 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,32 +31,35 @@ void rotate(t_node *n)
     n->arr[s] = tmp;
 }
 
-void ra(t_node *a, t_bench *bench)
+void ra(t_node *a, t_bench *bench, t_conf *conf)
 {
     if(!a || a->size == 0)
         return ;
     rotate(a);
-    pstr("ra\n");
+    if(!conf->bench)
+        pstr("ra\n");
     bench->ra += 1;
     bench->total += 1;
 }
-void rb(t_node *b, t_bench *bench)
+void rb(t_node *b, t_bench *bench, t_conf *conf)
 {
     if(!b || b->size == 0)
         return ;
     rotate(b);
-    pstr("rb\n");
+    if(!conf->bench)
+        pstr("rb\n");
     bench->rb += 1;
     bench->total += 1;
 }
-void rr(t_node *a, t_node *b, t_bench *bench)
+void rr(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
 {
     if(!a || !b ||
         a->size == 0 || b->size == 0)
         return ;
     rotate(a);
     rotate(b);
-    pstr("rr\n");
+    if(!conf->bench)
+        pstr("rr\n");
     bench->rr += 1;
     bench->total += 1;
 }

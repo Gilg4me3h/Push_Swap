@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 02:54:42 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:13:08 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,18 +58,17 @@ int get_stack(int ac, char **av, t_node *a, t_node *b, t_conf *conf)
     }
     return 0;
 }
-void algo(t_node *a, t_node *b, t_conf *conf)
+void algo(t_node *a, t_node *b, t_conf *conf, t_bench *bench)
 {
-    if(conf->bench)
-        bench(a, conf);
+
     if (conf->strategy.simple)
-        selection_sort(a, b);
+        selection_sort(a, b, bench, conf);
     else if (conf->strategy.medium)
-        chunk_sort(a, b);
+        chunk_sort(a, b, bench, conf);
     else if(conf->strategy.complex)
-        radix(a, b, bench);
+        radix(a, b, bench, conf);
     else
-        adaptive(a, b);
+        adaptive(a, b, bench, conf);
 }
 #include <stdio.h>
 #include <stdlib.h>
@@ -77,32 +76,21 @@ void algo(t_node *a, t_node *b, t_conf *conf)
 int main(int ac, char **av)
 {
     t_conf  conf;
+    t_bench bench;
     t_node  a;
     t_node  b;
     int     i;
-    int     size;
-    int     sorted;
 
     if (ac < 2)
         return (0);
-
     init_conf(&conf);
     flag_opt(ac, av, &conf);
-
+    init_bench(&bench);
     if (get_stack(ac, av, &a, &b, &conf))
         return (printf("Error\n"), 1);
-
-    size = a.size;
-
-    printf("\n========== INITIAL ==========\n");
-    printf("Size: %d\n", size);
-    printf("Stack A: ");
     i = 0;
     while (i < a.size)
         printf("%d ", a.arr[i++]);
-    printf("\nStack B: empty\n");
-
-    printf("\n========== STRATEGY ==========\n");
     if (conf.strategy.simple)
         printf("Selection Sort\n");
     else if (conf.strategy.medium)
@@ -111,40 +99,9 @@ int main(int ac, char **av)
         printf("Radix Sort\n");
     else
         printf("Adaptive Sort\n");
-
-    printf("\n========== OPERATIONS ==========\n");
-    fflush(stdout);
-
-    algo(&a, &b, &conf);
-
-    printf("\n========== FINAL ==========\n");
-    printf("Stack A: ");
-    i = 0;
-    while (i < a.size)
-        printf("%d ", a.arr[i++]);
-
-    printf("\nStack B: ");
-    i = 0;
-    while (i < b.size)
-        printf("%d ", b.arr[i++]);
-    if (b.size == 0)
-        printf("empty");
-
-    sorted = (a.size == size && b.size == 0);
-    i = 0;
-    while (i + 1 < a.size)
-    {
-        if (a.arr[i] > a.arr[i + 1])
-            sorted = 0;
-        i++;
-    }
-
-    printf("\n\n========== RESULT ==========\n");
-    if (sorted)
-        printf("SORTED: OK\n");
-    else
-        printf("SORTED: KO\n");
-
+    print_disorder(&a);
+    algo(&a, &b, &conf, &bench);
+    if(conf.bench)
+        ft_bench(&a, &conf, &bench);
     free_stack(&a, &b);
-    return (!sorted);
 }

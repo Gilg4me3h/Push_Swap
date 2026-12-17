@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:55:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 02:48:17 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:09:13 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,8 @@ void print_disorder(t_node *a)
     int integer_part;
     int decimal_part;
     dis = disorder(a) * 100000;
-    integer_part = dis / 100;
-    decimal_part = dis % 100;
+    integer_part = dis / 1000;
+    decimal_part = dis % 1000;
     
     bench_pstr("[bench] disorder: ");
     bench_pnum(integer_part);
@@ -85,7 +85,7 @@ void init_bench(t_bench *bench)
 {
     *bench = (t_bench){0};
 }
-void total_ops(t_node *a, t_bench *bench)
+void total_ops(t_bench *bench)
 {
     int total;
 
@@ -94,9 +94,36 @@ void total_ops(t_node *a, t_bench *bench)
     bench_pnum(total);
     bench_pchar('\n');
 }
-void bench(t_node *a, t_conf *conf)
+void print_op(t_bench *bench)
 {
-    print_disorder(a);
+    bench_pstr("[bench] sa: ");
+    bench_pnum(bench->sa);
+    bench_pstr(" sb: ");
+    bench_pnum(bench->sb);
+    bench_pstr(" ss: ");
+    bench_pnum(bench->ss);
+    bench_pstr(" pa: ");
+    bench_pnum(bench->pa);
+    bench_pstr(" pb: ");
+    bench_pnum(bench->pa);
+
+    bench_pstr("\n[bench] ra: ");
+    bench_pnum(bench->ra);
+    bench_pstr(" rb: ");
+    bench_pnum(bench->rb);
+    bench_pstr(" rr: ");
+    bench_pnum(bench->rr);
+    bench_pstr(" rra: ");
+    bench_pnum(bench->rra);
+    bench_pstr(" rrb: ");
+    bench_pnum(bench->rrb);
+    bench_pstr(" rrr: ");
+    bench_pnum(bench->rrr);
+    bench_pchar('\n');
+}
+void ft_bench(t_node *a, t_conf *conf, t_bench *bench)
+{
     print_strategy(a, conf);
-    total_ops(a, bench);
+    total_ops(bench);
+    print_op(bench);
 }

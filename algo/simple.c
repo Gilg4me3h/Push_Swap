@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:40:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 02:45:00 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:57:27 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int min_index(t_node *a)
     i--;
     return min;
 }
-void bring_to_top(t_node *a, int min_index, t_bench *bench)
+void bring_to_top(t_node *a, int min_index, t_bench *bench, t_conf *conf)
 {
     int i;
 
@@ -45,13 +45,13 @@ void bring_to_top(t_node *a, int min_index, t_bench *bench)
     while(i > 0)
     {
         if(min_index <= a->size / 2)
-            ra(a, bench);
+            ra(a, bench, conf);
         else
-            rra(a, bench);
+            rra(a, bench, conf);
         i--;
     }
 }
-void selection_sort(t_node *a, t_node *b, t_bench *bench)
+void selection_sort(t_node *a, t_node *b, t_bench *bench, t_conf *conf)
 {
     int min_i;
     int s_a;
@@ -65,14 +65,14 @@ void selection_sort(t_node *a, t_node *b, t_bench *bench)
         min_i = min_index(a);
         if(min_i < 0)
             return ;
-        bring_to_top(a, min_i, bench);
-        pb(a, b, bench);
+        bring_to_top(a, min_i, bench, conf);
+        pb(a, b, bench, conf);
         s_a--;
     }
     s_b = b->size;
     while(s_b > 0)
     {
-        pa(a, b, bench);
+        pa(a, b, bench, conf);
         s_b--;
     }
 }
