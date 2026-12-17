@@ -6,6 +6,7 @@ SRC = main.c \
 		$(wildcard algo/*.c) \
 		$(wildcard operations/*.c) \
 		$(wildcard parsing/*.c) \
+		$(wildcard bench/*.c) \
 		$(wildcard utils/*.c)
 
 OBJ = $(SRC:.c=.o)

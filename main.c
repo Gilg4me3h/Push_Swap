@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 13:13:08 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:26:55 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ int main(int ac, char **av)
     t_bench bench;
     t_node  a;
     t_node  b;
-    int     i;
 
     if (ac < 2)
         return (0);
@@ -87,18 +86,8 @@ int main(int ac, char **av)
     flag_opt(ac, av, &conf);
     init_bench(&bench);
     if (get_stack(ac, av, &a, &b, &conf))
-        return (printf("Error\n"), 1);
-    i = 0;
-    while (i < a.size)
-        printf("%d ", a.arr[i++]);
-    if (conf.strategy.simple)
-        printf("Selection Sort\n");
-    else if (conf.strategy.medium)
-        printf("Chunk Sort\n");
-    else if (conf.strategy.complex)
-        printf("Radix Sort\n");
-    else
-        printf("Adaptive Sort\n");
+        return (pstr("Error\n"), 1);
+
     print_disorder(&a);
     algo(&a, &b, &conf, &bench);
     if(conf.bench)
