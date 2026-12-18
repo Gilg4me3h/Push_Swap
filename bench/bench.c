@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:55:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 21:08:14 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:43:37 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,9 +75,9 @@ void print_op(t_bench *bench)
     bench_pnum(bench->rrr);
     bench_pchar('\n');
 }
-void ft_bench(t_node *a, t_conf *conf, t_bench *bench)
+void ft_bench(t_conf *conf, t_bench *bench)
 {
-    print_disorder(a);
+    print_disorder(bench);
     print_strategy(conf, bench);
     total_ops(bench);
     print_op(bench);

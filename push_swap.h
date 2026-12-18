@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 21:08:23 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:43:45 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,11 +154,11 @@ double disorder(t_node *a);
 void bench_pchar(char c);
 void bench_pstr(char *s);
 void	bench_pnum(int n);
-void print_disorder(t_node *a);
+void print_disorder(t_bench *bench);
 void print_strategy(t_conf *conf, t_bench *bench);
 void init_bench(t_bench *bench);
 void total_ops(t_bench *bench);
 void print_op(t_bench *bench);
-void ft_bench(t_node *a, t_conf *conf, t_bench *bench);
+void ft_bench(t_conf *conf, t_bench *bench);
 
 #endif

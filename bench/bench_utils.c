@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:21:26 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:32:03 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:41:49 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,12 +42,12 @@ void	bench_pnum(int n)
 	bench_pchar((n % 10) + '0');
 	return ;
 }
-void print_disorder(t_node *a)
+void print_disorder(t_bench *bench)
 {
     int dis;
     int integer_part;
     int decimal_part;
-    dis = disorder(a) * 100000;
+    dis = bench->dis * 100000;
     integer_part = dis / 1000;
     decimal_part = dis % 100;
     
