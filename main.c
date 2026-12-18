@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 18:56:57 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:56:38 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,15 +76,13 @@ int main(int ac, char **av)
     t_node  b;
     double dis;
 
-
-    if (ac < 2 || count_nb(ac, av, &conf) <= 0)
+    if (ac < 2)
         return (1);
     init_conf(&conf);
     flag_opt(ac, av, &conf);
     init_bench(&bench);
-
     if (get_stack(ac, av, &a, &b, &conf))
-        return (pstr("Error\n"), 1);
+        return (write(2, "Error\n", 6), 1);
     dis = disorder(&a);
     bench.dis = dis;
     if(dis != 0.0)

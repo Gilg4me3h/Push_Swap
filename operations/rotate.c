@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 12:56:53 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:11:07 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:55:22 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void rotate(t_node *n)
     i = 0;
     s = n->size - 1;
     tmp = n->arr[0];
-    while(i <= s)
+    while(i < s)
     {
         n->arr[i] = n->arr[i + 1];
         i++;

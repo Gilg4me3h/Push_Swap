@@ -113,3 +113,180 @@ Chosen to reduce the number of searches by preocessing elements in smaller group
 
 III --- Complex <---> Radix Sort O(n log n)
 
+Radix sort is based on the binary representaion of ints.
+It checks one bit each time using LSB by moving from right to left.
+
+Before sorting, using Normalization each integer is replaced by its rank `get_rank()` in ascending order, starting from 0. This allows us to handle
+negative integers and reduce the number of bits to process.
+
+Another improvement : Stack B's allocated memory is temporarily used to store
+the ranks, avoiding additional memory allocation.
+
+For each bit position:
+
+- If the bit is 0, the element is pushed to stack B using `pb`.
+- If the bit is 1, stack A is rotated using `ra`.
+- Once all elements have been examined, everything is pushed
+  back to stack A using `pa`.
+
+This process is repeated until all required bits are processed.
+
+We chose this algorithm because of its predictable number of
+operations and its efficiency when sorting large inputs.
+
+Each pass requires O(n) operations, and the maximum rank
+requires O(log n) bits, resulting in O(n log n) stack operations.
+
+IV ---- Adaptive <----> based on Disorder
+
+### Adaptive
+
+The adaptive algorithm selects a sorting strategy according
+to the initial disorder of stack A.
+
+Disorder is calculated before performing any sorting
+operations by counting inversions (simply can be called "mistakes") and dividing them by
+the total number of possible pairs.
+
+An inversion / mistake occurs when a larger integer appears before
+a smaller integer.
+
+The strategy is selected according to the following thresholds:
+
+| Disorder | Algorithm | Complexity |
+|----------|-----------|------------|
+| Below 20% | Selection Sort | O(n²) |
+| 20% to below 50% | Chunk Sort | O(n√n) |
+| 50% and above | Radix Sort | O(n log n) |
+
+These thresholds follow the project requirements.
+
+Selection sort provides a simple approach for low disorder,
+chunk sort processes elements in groups for medium disorder,
+and radix sort provides a predictable operation count for
+high disorder.
+
+Adaptive is the default strategy when no algo flag was inserted.
+
+## Disorder Metric
+
+Disorder represents how far the initial stack A is from being
+sorted. Its value ranges from 0 to 1, where 0 represents a fully
+sorted stack and 1 represents a completely reversed stack.
+
+It is calculated by counting the number of inversions and
+dividing it by the total number of possible pairs.
+
+**Formula**
+
+Disorder = Inversions / Total pairs
+
+Total pairs = n × (n - 1) / 2
+
+**Example**
+
+Input: `3 1 2`
+
+| Pair | Inversion |
+|------|-----------|
+| (3, 1) | Yes |
+| (3, 2) | Yes |
+| (1, 2) | No |
+
+Disorder = 2 / 3 = 66.67%
+
+The disorder is calculated before performing any sorting
+operations and stored for later use by the adaptive strategy
+and benchmark mode.
+
+##Benchmark
+
+`--bench` flag allows the user to display
+performance statistics after sorting
+
+It provides the following information:
+
+- Initial disorder in %
+- Selected strategy and its theoretical complexity
+- Total number of operations performed
+- Individual count of each of the 11 operations.
+
+A dedicated structure named `t_bench` stores the counters,
+which are updated whenever an operation is executed.
+
+Benchmark information is printed to stderr, while sorting
+instructions are printed to stdout. This allows the program
+to remain compatible with the checker
+
+### Usage
+
+```bash
+./push_swap --bench 4 1 3 2
+```
+
+To display only benchmark information:
+
+```bash
+./push_swap --bench 4 1 3 2 > /dev/null
+```
+## Complexity Analysis
+
+According to the Push_swap complexity model, time complexity
+is measured by the number of generated stack operations.
+
+| Algorithm | Operation complexity | Auxiliary space |
+|-----------|----------------------|-----------------|
+| Selection Sort | O(n²) | O(1) |
+| Chunk Sort | O(n√n) | O(n) |
+| Radix Sort | O(n log n) | O(1) |
+| Adaptive | Depends on disorder | O(n) worst case |
+
+### Selection Sort
+
+Each iteration extracts the smallest remaining element.
+Bringing it to the top may require a number of rotations
+proportional to the current stack size.
+
+Repeating this process for n elements results in O(n²)
+operations in the worst case.
+
+### Chunk Sort
+
+The stack is divided into approximately √n chunks, each
+containing approximately √n elements.
+
+Distributing the elements requires at most √n passes over
+the stack. During retrieval, elements belonging to the same
+chunk remain grouped, and the shortest rotation direction
+is used to retrieve each maximum.
+
+This results in O(n√n) stack operations.
+
+An additional array of n integers is allocated to store ranks.
+
+### Radix Sort
+
+After normalization, all integers are represented by ranks
+between 0 and n - 1.
+
+Each binary pass requires O(n) stack operations, and the
+number of required passes is O(log n).
+
+Therefore, the total operation complexity is O(n log n).
+
+Stack B's existing memory is reused to store temporary ranks,
+requiring O(1) additional space.
+
+### Adaptive
+
+The adaptive strategy selects an algorithm according to the
+initial disorder and inherits its operation complexity.
+
+- Low disorder: O(n²)
+- Medium disorder: O(n√n)
+- High disorder: O(n log n)
+
+The disorder calculation itself requires O(n²) comparisons
+and O(1) additional space, without generating stack operations.
+
+Both stacks together require O(n) allocated memory.
