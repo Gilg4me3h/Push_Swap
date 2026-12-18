@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:27:53 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:49:47 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,17 +73,12 @@ void push_chunk(t_node *a, t_node *b, t_chunk *chunk, t_bench *bench)
 }
 void push_back(t_node *a, t_node *b, t_bench *bench)
 {
-    int size;
+    int max;
 
-    size = b->size;
-    while(size > 0)
+    while(b->size > 0)
     {
-        if(b->arr[0] == size - 1)
-        {
-            pa(a, b, bench);
-            size--;
-        }
-        else
-            rb(b, bench);
+        max = max_index(b);
+        bring_max_to_top(b, max, bench);
+        pa(a, b, bench);
     }
 }

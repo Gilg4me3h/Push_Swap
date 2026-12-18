@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:51:11 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/11 23:37:28 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:43:31 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int count_nb(int ac, char **av, t_conf *conf)
             count++;
             j++;
         }
+		free_splited(ar);
         i++;
     }
     return count;

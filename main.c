@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:18:30 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 15:43:56 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:56:57 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,10 +87,10 @@ int main(int ac, char **av)
         return (pstr("Error\n"), 1);
     dis = disorder(&a);
     bench.dis = dis;
-    // if(conf.bench)
-    //     print_disorder(&a);
-    algo(&a, &b, &conf, &bench);
+    if(dis != 0.0)
+        algo(&a, &b, &conf, &bench);
     if(conf.bench)
         ft_bench(&conf, &bench);
     free_stack(&a, &b);
+    return (0);
 }

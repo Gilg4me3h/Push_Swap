@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 15:43:45 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:46:53 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,8 @@ void bring_to_top(t_node *a, int min_index, t_bench *bench);
 void selection_sort(t_node *a, t_node *b, t_bench *bench);
 
 //medium
+int max_index(t_node *b);
+void bring_max_to_top(t_node *b, int max_index, t_bench *bench);
 int chunck_count(t_node *a);
 int chunck_size(t_node *a);
 void	calculate_ranks(t_node *stack, int *ranks);

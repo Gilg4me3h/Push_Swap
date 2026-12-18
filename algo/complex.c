@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:01:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:01:45 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:06:05 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,17 @@ int biggest_bit_ever_existed(t_node *a)
 }
 void radix(t_node *a, t_node *b, t_bench *bench)
 {
+    int i;
     int bit;
     int max_bit;
-    
+
+    calculate_ranks(a, b->arr);
+    i = 0;
+    while(i < a->size)
+    {
+        a->arr[i] = b->arr[i];
+        i++;
+    }
     bit = 0;
     max_bit = biggest_bit_ever_existed(a);
     while(bit < max_bit)
