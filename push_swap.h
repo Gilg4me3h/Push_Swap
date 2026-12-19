@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 17:46:53 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:50:46 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,6 @@ void flag_opt(int ac, char **av, t_conf *conf);
 
 //simple
 int min_index(t_node *a);
-void bring_to_top(t_node *a, int min_index, t_bench *bench);
 void selection_sort(t_node *a, t_node *b, t_bench *bench);
 
 //medium

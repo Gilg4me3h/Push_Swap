@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:01:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/19 20:04:11 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:30:42 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ void pass(t_node *a, t_node *b, int bit, t_bench *bench)
     size = a->size;
     while(i < size)
     {
+        if (disorder(a) == 0)
+            break ;
         if((a->arr[0] >> bit) & 1)
             ra(a, bench);
         else

@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:40:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:03:53 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:50:36 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,47 +32,24 @@ int min_index(t_node *a)
     i--;
     return min;
 }
-void bring_to_top(t_node *a, int min_index, t_bench *bench)
-{
-    int i;
 
-    if(!a || min_index < 0 || min_index >= a->size)
-        return ;
-    if(min_index <= a->size / 2)
-        i = min_index;
-    else
-        i = a->size - min_index;
-    while(i > 0)
-    {
-        if(min_index <= a->size / 2)
-            ra(a, bench);
-        else
-            rra(a, bench);
-        i--;
-    }
-}
 void selection_sort(t_node *a, t_node *b, t_bench *bench)
 {
     int min_i;
-    int s_a;
-    int s_b;
+
         
     if(!a || !b)
         return ;
-    s_a = a->size;
-    while(s_a > 0)
+    while(a->size > 0)
     {
         min_i = min_index(a);
-        if(min_i < 0)
-            return ;
-        bring_to_top(a, min_i, bench);
+        while (min_i > 0)
+        {
+            ra(a, bench);
+            min_i--;
+        }
         pb(a, b, bench);
-        s_a--;
     }
-    s_b = b->size;
-    while(s_b > 0)
-    {
+    while(b->size > 0)
         pa(a, b, bench);
-        s_b--;
-    }
 }
