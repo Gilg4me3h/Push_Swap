@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:08:57 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 17:49:47 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/19 23:37:39 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int chunck_count(t_node *a)
         return -1;
     n = 1;
     size = a->size;
-    while(size > n * n)
+    while(size > (long long) n * n)
         n++;
     return n;
 }
