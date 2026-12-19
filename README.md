@@ -252,13 +252,11 @@ operations in the worst case.
 
 ### Chunk Sort
 
-The stack is divided into approximately √n chunks, each
-containing approximately √n elements.
+The stack is divided into approximately √n chunks.
 
-Distributing the elements requires at most √n passes over
-the stack. During retrieval, elements belonging to the same
-chunk remain grouped, and the shortest rotation direction
-is used to retrieve each maximum.
+For each chunk, we go through stack A and push the matching elements to stack B.
+
+We then push the largest elements back to stack A using the shortest rotation direction.
 
 This results in O(n√n) stack operations.
 
@@ -290,3 +288,44 @@ The disorder calculation itself requires O(n²) comparisons
 and O(1) additional space, without generating stack operations.
 
 Both stacks together require O(n) allocated memory.
+
+## Contributions
+
+This project was developed collaboratively by two learners :
+
+### muballou
+
+- [Main responsibilities]
+- [Algorithms implemented]
+- [Additional contributions]
+
+### azamhaou
+
+- [Main responsibilities]
+- [Algorithms implemented]
+- [Additional contributions]
+
+### Shared Contributions
+
+- [Tasks completed together]
+- [Testing and debugging responsibilities]
+
+## Resources
+
+- 42 Push_swap subject
+- [General idea about the project](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a)
+- [Radix Sort](https://visualgo.net/en/sorting?slide=16)
+- [Big O Notation](https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/)
+- [Bitwise Operations in C](https://www.w3schools.com/c/c_bitwise_operators.php)
+
+
+### AI Usage
+
+AI was used as a learning assistant
+throughout the development of this project.
+
+Its main uses included:
+
+- Understanding sorting algorithms and their complexity (sepcially visually).
+- Understanding binary representation and bitwise operations.
+- Providing exercices with similar concept.

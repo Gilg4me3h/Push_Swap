@@ -9,18 +9,14 @@ SRC = main.c \
 		$(wildcard bench/*.c) \
 		$(wildcard utils/*.c)
 
-OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
-
-%.o: %.c	push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(NAME):
+	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
 
 clean:
-	rm -f $(OBJ)
+
 
 fclean: clean
 	rm -f $(NAME)
