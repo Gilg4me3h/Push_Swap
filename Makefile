@@ -1,26 +1,33 @@
 NAME = push_swap
-CC = cc 
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = main.c \
-		$(wildcard algo/*.c) \
-		$(wildcard operations/*.c) \
-		$(wildcard parsing/*.c) \
-		$(wildcard bench/*.c) \
-		$(wildcard utils/*.c)
-
-OBJ = $(SRC:.c=.o)
+	algo/adaptative.c \
+	algo/complex.c \
+	algo/medium.c \
+	algo/medium_utils.c \
+	algo/simple.c \
+	operations/push.c \
+	operations/rev_rotate.c \
+	operations/rotate.c \
+	operations/swap.c \
+	parsing/flags_parsing.c \
+	parsing/parsing.c \
+	bench/bench.c \
+	bench/bench_utils.c \
+	bench/disorder.c \
+	utils/lib_tools.c \
+	utils/split_util.c \
+	utils/utils.c
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
-
-%.o: %.c	push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(NAME): $(SRC) push_swap.h
+	$(CC) $(CFLAGS) $(SRC) -o $@
 
 clean:
-	rm -f $(OBJ)
+	
 
 fclean: clean
 	rm -f $(NAME)
