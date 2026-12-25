@@ -6,7 +6,7 @@
 /*   By: kira <kira@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:45:39 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/25 18:34:42 by kira             ###   ########.fr       */
+/*   Updated: 2026/12/25 19:01:41 by kira             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,12 +113,15 @@ void			rrr(t_node *a, t_node *b, t_bench *bench);
 
 //--------------------------
 
+//-------stack
+void			free_stack(t_node *a, t_node *b);
+int				initialise(t_node *a, t_node *b, int len);
+int				get_stack(t_args args, t_node *a, t_node *b, t_conf *conf);
 //------parsing
-int				check(char *s);
+int				arg_check(char **av, int i);
 int				is_valid_nb(char *s);
 int				is_dup(int *arr, int size);
 int				parse_args(int ac, char **av, int *arr, t_conf *conf);
-void			free_stack(t_node *a, t_node *b);
 int				is_white_space_only(char *s);
 int				fill_array(char **numbers, int *arr, int *k);
 
@@ -173,8 +176,8 @@ void			ft_bench(t_conf *conf, t_bench *bench);
 //--------------------------
 
 //Checker -- Bonus
-void run_command(int n, t_node *a, t_node *b);
-int check_command(char *gnl);
-int read_commands(t_node *a, t_node *b);
+void			run_command(int n, t_node *a, t_node *b);
+int				check_command(char *gnl);
+int				read_commands(t_node *a, t_node *b);
 
 #endif

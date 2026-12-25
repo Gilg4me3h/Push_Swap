@@ -25,7 +25,7 @@ int check_command(char *gnl)
 {
     int i;
 
-    static const *str[] = {"ra\n", "rb\n", "rr\n", "pa\n", "pb\n", "rra\n",
+    static const char *str[] = {"ra\n", "rb\n", "rr\n", "pa\n", "pb\n", "rra\n",
      "rrb\n", "rrr\n", "sa\n", "sb\n", "ss\n"};
     i = 0;
     while (i < 11)
