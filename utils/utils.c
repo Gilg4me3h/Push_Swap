@@ -3,39 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kira <kira@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 18:41:01 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 01:30:56 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:23:43 by kira             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void pchar(char c)
+void	pchar(char c)
 {
-    write(1, &c, 1);
+	write(1, &c, 1);
 }
 
-void pstr(char *s)
+void	pstr(char *s)
 {
-    int i;
-    i = 0;
-    while(s[i])
-        pchar(s[i++]);
+	int	i;
+
+	i = 0;
+	while (s[i])
+		pchar(s[i++]);
 }
 
 void	pnum(int n)
 {
-
 	if (n == -2147483648)
-    {
-        write(1, "-2147483648", 11);
+	{
+		write(1, "-2147483648", 11);
 		return ;
-    }
+	}
 	if (n < 0)
 	{
-        pchar('-');
+		pchar('-');
 		n *= -1;
 	}
 	if (n > 9)
@@ -43,6 +43,7 @@ void	pnum(int n)
 	pchar((n % 10) + '0');
 	return ;
 }
+
 long	ft_atoi(const char *str)
 {
 	int		sign;
@@ -65,18 +66,19 @@ long	ft_atoi(const char *str)
 	}
 	return (res * sign);
 }
-int fill_array(char **numbers, int *arr, int *k)
-{
-    int j;
 
-    j = 0;
-    while(numbers[j])
-    {
-        if(is_valid_nb(numbers[j]) == 1)
-            return (free_splited(numbers), 1);
-        arr[*k] = ft_atoi(numbers[j]);
-        (*k)++;
-        j++;
-    }
-    return (0);
+int	fill_array(char **numbers, int *arr, int *k)
+{
+	int	j;
+
+	j = 0;
+	while (numbers[j])
+	{
+		if (is_valid_nb(numbers[j]) == 1)
+			return (free_splited(numbers), 1);
+		arr[*k] = ft_atoi(numbers[j]);
+		(*k)++;
+		j++;
+	}
+	return (0);
 }

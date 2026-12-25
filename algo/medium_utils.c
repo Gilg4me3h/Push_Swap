@@ -12,30 +12,32 @@
 
 #include "../push_swap.h"
 
-int chunck_count(t_node *a)
+int	chunck_count(t_node *a)
 {
-    int n;
-    int size;
+	int	n;
+	int	size;
 
-    if(!a)
-        return -1;
-    n = 1;
-    size = a->size;
-    while(size > (long long) n * n)
-        n++;
-    return n;
+	if (!a)
+		return (-1);
+	n = 1;
+	size = a->size;
+	while (size > (long long)n * n)
+		n++;
+	return (n);
 }
-int chunck_size(t_node *a)
+
+int	chunck_size(t_node *a)
 {
-    if(!a)
-        return -1;
-    int size;
-    int chunks;
+	int	size;
+	int	chunks;
 
-    size = a->size;
-    chunks = chunck_count(a);
-    return((size + chunks - 1)/ chunks);
+	if (!a)
+		return (-1);
+	size = a->size;
+	chunks = chunck_count(a);
+	return ((size + chunks - 1) / chunks);
 }
+
 void	calculate_ranks(t_node *stack, int *ranks)
 {
 	int	i;
@@ -54,31 +56,33 @@ void	calculate_ranks(t_node *stack, int *ranks)
 			j++;
 		}
 		ranks[i] = count;
-        i++;
+		i++;
 	}
 }
-void push_chunk(t_node *a, t_node *b, t_chunk *chunk, t_bench *bench)
+
+void	push_chunk(t_node *a, t_node *b, t_chunk *chunk, t_bench *bench)
 {
-	int size;
+	int	size;
 
 	size = a->size;
-	while(size > 0)
-	{ 
-		if(a->arr[0] >= chunk->min && a->arr[0] <= chunk->max)
+	while (size > 0)
+	{
+		if (a->arr[0] >= chunk->min && a->arr[0] <= chunk->max)
 			pb(a, b, bench);
 		else
 			ra(a, bench);
 		size--;
 	}
 }
-void push_back(t_node *a, t_node *b, t_bench *bench)
-{
-    int max;
 
-    while(b->size > 0)
-    {
-        max = max_index(b);
-        bring_max_to_top(b, max, bench);
-        pa(a, b, bench);
-    }
+void	push_back(t_node *a, t_node *b, t_bench *bench)
+{
+	int	max;
+
+	while (b->size > 0)
+	{
+		max = max_index(b);
+		bring_max_to_top(b, max, bench);
+		pa(a, b, bench);
+	}
 }

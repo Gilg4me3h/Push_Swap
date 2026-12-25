@@ -3,63 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kira <kira@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:20:35 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/17 19:00:22 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/25 18:15:37 by kira             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
 //push first b to stack a
+void transfer(t_node *from, t_node *to)
+{
+    int i;
+
+    if (!from || !to || from->size == 0)
+        return ;
+    i = to->size;
+    while (i > 0)
+    {
+        to->arr[i] = to->arr[i - 1];
+        i--;
+    }
+    to->arr[0] = from->arr[0];
+    i = 0;
+    while (i < from->size - 1)
+    {
+        from->arr[i] = from->arr[i + 1];
+        i++;
+    }
+    to->size++;
+    from->size--;
+}
 void pa(t_node *a, t_node *b, t_bench *bench)
 {
-    if(!a || !b || b->arr == NULL 
-        || b->size == 0)
+    if (b->size == 0)
         return ;
-    int i;
-    i = a->size;
-    while(i > 0)
-    {
-        a->arr[i] = a->arr[i - 1];
-        i--;
-    }
-    a->arr[0] = b->arr[0];
-    i = 0;
-    while(i < b->size - 1)
-    {
-        b->arr[i] = b->arr[i + 1];
-        i++;
-    }
-    a->size += 1;
-    b->size -= 1;
-    bench->pa += 1;
-    bench->total += 1;
+    transfer(b, a);
+    bench->pa++;
+    bench->total++;
     pstr("pa\n");
 }
-void pb(t_node *a, t_node *b, t_bench *bench)
+
+void	pb(t_node *a, t_node *b, t_bench *bench)
 {
-    if(!b || !a || b->arr == NULL
-        || a->size == 0 || a->arr == NULL)
-        return ;
-    int i;
-    i = b->size;
-    while(i > 0)
-    {
-        b->arr[i] = b->arr[i - 1];
-        i--;
-    }
-    b->arr[0] = a->arr[0];
-    i = 0;
-    while(i < a->size - 1)
-    {
-        a->arr[i] = a->arr[i + 1];
-        i++;
-    }
-    b->size += 1;
-    a->size -= 1;
-    bench->pb += 1;
-    bench->total += 1;
-    pstr("pb\n");
+	if (a->size == 0)
+		return ;
+	transfer(a, b);
+	bench->pb++;
+	bench->total++;
+	pstr("pb\n");
 }

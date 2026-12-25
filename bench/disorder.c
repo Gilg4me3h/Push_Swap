@@ -12,30 +12,29 @@
 
 #include "../push_swap.h"
 
-double disorder(t_node *a)
+double	disorder(t_node *a)
 {
-    int i;
-    int j;
-    int pair;
-    int mistake;
+	int	i;
+	int	j;
+	int	pair;
+	int	mistake;
 
-    if(!a || a->size < 2)
-        return 0;
-    pair = 0;
-    mistake = 0;
-    i = 0;
-    while(i < a->size)
-    {
-        j = i + 1;
-        while( j < a->size)
-        {
-            if(a->arr[i] > a->arr[j])
-                mistake += 1;
-            pair += 1;
-            j++;
-        }
-        i++;
-    }
-    return ((double)mistake / pair);
+	if (!a || a->size < 2)
+		return (0);
+	pair = 0;
+	mistake = 0;
+	i = 0;
+	while (i < a->size)
+	{
+		j = i + 1;
+		while (j < a->size)
+		{
+			if (a->arr[i] > a->arr[j])
+				mistake += 1;
+			pair += 1;
+			j++;
+		}
+		i++;
+	}
+	return ((double)mistake / pair);
 }
-

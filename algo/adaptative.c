@@ -12,12 +12,12 @@
 
 #include "../push_swap.h"
 
-void adaptive(t_node *a, t_node *b, t_bench *bench)
+void	adaptive(t_node *a, t_node *b, t_bench *bench)
 {
-    if(bench->dis < 0.2)
-        selection_sort(a, b, bench);
-    else if(bench->dis >= 0.2 && bench->dis <= 0.5)
-        chunk_sort(a, b, bench);
-    else
-        radix(a, b, bench);
+	if (bench->dis < 0.2)
+		selection_sort(a, b, bench);
+	else if (bench->dis >= 0.2 && bench->dis <= 0.5)
+		chunk_sort(a, b, bench);
+	else
+		radix(a, b, bench);
 }

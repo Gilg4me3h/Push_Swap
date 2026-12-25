@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lib_tools.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kira <kira@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:51:11 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 19:43:31 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:22:18 by kira             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
+
 char	*ft_strdup(const char *s1)
 {
 	size_t	i;
@@ -42,31 +43,33 @@ char	*ft_strdup(const char *s1)
 	str[i] = '\0';
 	return (str);
 }
-int count_nb(int ac, char **av, t_conf *conf)
-{
-    int i;
-    int j;
-    int count;
 
-    i = conf->f_nb;
-    count = 0;
-    char **ar;
-    while(i < ac)
-    {
-        ar = ft_split(av[i], ' ');
-        if(!ar)
-            return -1;
-        j = 0;
-        while(ar[j])
-        {
-            count++;
-            j++;
-        }
+int	count_nb(int ac, char **av, t_conf *conf)
+{
+	int		i;
+	int		j;
+	int		count;
+	char	**ar;
+
+	i = conf->f_nb;
+	count = 0;
+	while (i < ac)
+	{
+		ar = ft_split(av[i], ' ');
+		if (!ar)
+			return (-1);
+		j = 0;
+		while (ar[j])
+		{
+			count++;
+			j++;
+		}
 		free_splited(ar);
-        i++;
-    }
-    return count;
+		i++;
+	}
+	return (count);
 }
+
 int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
