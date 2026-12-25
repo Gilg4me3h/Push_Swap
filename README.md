@@ -1,4 +1,5 @@
-
+*This project has been created as part
+of the 42 curriculum by muballou, azamhaou*
 ## Description
 
 Push Swap is an algorithmic project written in C and
