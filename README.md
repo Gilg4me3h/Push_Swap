@@ -1,5 +1,4 @@
-*This project has been created as part
-of the 42 curriculum by muballou, azamhaou*
+
 ## Description
 
 Push Swap is an algorithmic project written in C and
@@ -287,27 +286,6 @@ The disorder calculation itself requires O(n²) comparisons
 and O(1) additional space, without generating stack operations.
 
 Both stacks together require O(n) allocated memory.
-
-## Contributions
-
-This project was developed collaboratively by two learners :
-
-### muballou
-
-- [Main responsibilities]
-- [Algorithms implemented]
-- [Additional contributions]
-
-### azamhaou
-
-- [Main responsibilities]
-- [Algorithms implemented]
-- [Additional contributions]
-
-### Shared Contributions
-
-- [Tasks completed together]
-- [Testing and debugging responsibilities]
 
 ## Resources
 
