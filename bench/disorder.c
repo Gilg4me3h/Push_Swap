@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:19:40 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/27 14:33:24 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:53:45 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 double	disorder(t_node *a)
 {
-	int	i;
-	int	j;
+	int			i;
+	int			j;
 	long long	pair;
 	long long	mistake;
 
