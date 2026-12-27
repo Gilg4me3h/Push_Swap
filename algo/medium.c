@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:23:54 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 17:51:29 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:44:28 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	max_index(t_node *b)
 	int	i;
 	int	max;
 
-	if (!b->arr || b->size <= 0)
+	if (!b || !b->arr || b->size <= 0)
 		return (-1);
 	if (b->size < 2)
 		return (0);

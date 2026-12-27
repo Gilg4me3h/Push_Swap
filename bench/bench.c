@@ -6,7 +6,7 @@
 /*   By: muballou <muballou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 23:55:16 by muballou          #+#    #+#             */
-/*   Updated: 2026/12/18 15:43:37 by muballou         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:33:00 by muballou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	print_strategy(t_conf *conf, t_bench *bench)
 			bench_pstr("O(n2)\n");
 		else if (dis >= 0.2 && dis < 0.5)
 			bench_pstr("O(n√n)\n");
-		else if (dis > 0.5)
+		else
 			bench_pstr("O(n log n)\n");
 	}
 }
@@ -62,7 +62,7 @@ void	print_op(t_bench *bench)
 	bench_pstr(" pa: ");
 	bench_pnum(bench->pa);
 	bench_pstr(" pb: ");
-	bench_pnum(bench->pa);
+	bench_pnum(bench->pb);
 	bench_pstr("\n[bench] ra: ");
 	bench_pnum(bench->ra);
 	bench_pstr(" rb: ");
